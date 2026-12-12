@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "user_session")
+private val IS_ADMIN = booleanPreferencesKey("is_admin")
 
 class UserPreferences(private val context: Context) {
 
@@ -84,24 +85,28 @@ class UserPreferences(private val context: Context) {
         preferences[LOCAL_CUSTOM_NOTICIAS_JSON] ?: ""
     }
 
+    val isAdmin: Flow<Boolean> = context.dataStore.data.map { preferences ->
+        (preferences[IS_LOGGED_IN] ?: false) && (preferences[IS_ADMIN] ?: false)
+    }
+
     val deletedNewsIds: Flow<Set<Int>> = context.dataStore.data.map { preferences ->
         (preferences[DELETED_NEWS_IDS] ?: emptySet()).mapNotNull { it.toIntOrNull() }.toSet()
     }
 
-    suspend fun saveSession(email: String) {
+    suspend fun saveSession(email: String, isAdmin: Boolean = false) {
         context.dataStore.edit { preferences ->
             preferences[IS_LOGGED_IN] = true
             preferences[USER_EMAIL] = email
+            preferences[IS_ADMIN] = isAdmin
         }
     }
-
     suspend fun clearSession() {
         context.dataStore.edit { preferences ->
             preferences[IS_LOGGED_IN] = false
             preferences[USER_EMAIL] = ""
+            preferences[IS_ADMIN] = false
         }
     }
-
     suspend fun toggleSavedNews(newsId: Int) {
         context.dataStore.edit { preferences ->
             val current = preferences[SAVED_NEWS_IDS]?.toMutableSet() ?: mutableSetOf()

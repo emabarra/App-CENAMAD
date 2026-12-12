@@ -139,6 +139,7 @@ fun MainScreen() {
         "gestion_noticias" -> "Gestión de Noticias"
         "alianzas" -> "Alianzas"
         "trabaja_con_nosotros" -> "Oportunidades"
+        "gestion_usuarios" -> "Gestión de Usuarios"
         else -> currentRoute.substringAfter("/")
     }
 
@@ -317,6 +318,10 @@ fun MainScreen() {
                     "equipos/Subdirección de Operaciones" -> SubdireccionOperacionesScreen()
                     "alianzas" -> AlianzasScreen()
                     "trabaja_con_nosotros" -> TrabajaConNosotrosScreen()
+                    "gestion_usuarios" -> GestionUsuariosScreen(
+                        intranetViewModel = intranetViewModel,
+                        onNavigateToIntranet = { currentRoute = "intranet" }
+                    )
                     "gestion_noticias" -> GestionNoticiasScreen(
                         intranetViewModel = intranetViewModel,
                         gestionViewModel = gestionViewModel,

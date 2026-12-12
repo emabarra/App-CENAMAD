@@ -241,6 +241,13 @@ fun AppDrawer(
                     onClick = { onNavigate("gestion_noticias"); onCloseDrawer() }
                 )
 
+                DrawerSimpleItem(
+                    title = "Gestión de Usuarios",
+                    icon = Icons.Outlined.Person,
+                    selected = currentRoute == "gestion_usuarios",
+                    onClick = { onNavigate("gestion_usuarios"); onCloseDrawer() }
+                )
+
                 Card(
                     shape = RoundedCornerShape(14.dp),
                     colors = CardDefaults.cardColors(

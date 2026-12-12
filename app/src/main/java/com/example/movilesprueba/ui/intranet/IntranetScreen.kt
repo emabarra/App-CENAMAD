@@ -82,8 +82,8 @@ fun IntranetScreen(viewModel: IntranetViewModel = viewModel()) {
             Crossfade(targetState = currentScreenState, label = "IntranetTransition") { state ->
                 when (state) {
                     IntranetScreenState.LOGIN -> LoginView(
-                        onLoginSuccess = { emailIngresado ->
-                            viewModel.iniciarSesion(emailIngresado)
+                        onLoginSuccess = { emailIngresado, passwordIngresada ->
+                            viewModel.iniciarSesion(emailIngresado, passwordIngresada)
                         },
                         onForgotPasswordClick = { viewModel.cambiarEstado(IntranetScreenState.RECUPERAR_CONTRASEÑA) },
                         onRegisterClick = { viewModel.cambiarEstado(IntranetScreenState.REGISTRO) }
@@ -108,7 +108,7 @@ fun IntranetScreen(viewModel: IntranetViewModel = viewModel()) {
 // -----------------------------------------------------------
 @Composable
 fun LoginView(
-    onLoginSuccess: (String) -> Unit,
+    onLoginSuccess: (String, String) -> Unit,
     onForgotPasswordClick: () -> Unit,
     onRegisterClick: () -> Unit
 ) {
@@ -124,7 +124,7 @@ fun LoginView(
             message = "Hola $email, has ingresado correctamente a la Intranet de CENAMAD.",
             onDismiss = {
                 showWelcomeDialog = false
-                onLoginSuccess(email) // Persiste la sesión en DataStore
+                onLoginSuccess(email, password) // Persiste la sesión en DataStore
             }
         )
     }
